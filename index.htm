@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chai Bliss | Tea Cafe</title>
+  <style>
+    :root {
+      --primary: #6f4e37;
+      --secondary: #d9b382;
+      --light: #fffaf5;
+      --dark: #2e1c12;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      font-size: 24px;
+    }
+
+    nav a {
+      color: #fff;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1509042239860-f550ce710b93') center/cover no-repeat;
+      color: #fff;
+    }
+
+    .hero h2 {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: auto;
+      font-size: 18px;
+    }
+
+    .hero button {
+      margin-top: 25px;
+      padding: 12px 30px;
+      border: none;
+      background: var(--secondary);
+      color: var(--dark);
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 25px;
+    }
+
+    .contact form button:hover {
+      background: #6f4e37;
+      transform: scale(1.05);
+    }
+
+    .contact form input:focus,
+    .contact form textarea:focus {
+      outline: none;
+      border-color: #6f4e37;
+      box-shadow: 0 0 5px rgba(111, 78, 55, 0.5);
+    }
+    
+
+    /* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+section {
+  animation: fadeUp 1s ease both;
+}
+
+/* Sections */
+    section {
+      padding: 60px 40px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    /* About */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    /* Menu */
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .menu-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      background: #fff;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+
+    .menu-card h3 {
+      margin-bottom: 10px;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .gallery img {
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      width: 100%;
+      height: 200px;
+      cursor: pointer;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    /* Contact */
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .contact form input,
+    .contact form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    .contact form button {
+      transition: background 0.3s ease, transform 0.3s ease;
+      padding: 12px 25px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      border-radius: 25px;
+    }
+
+    footer {
+      background: var(--dark);
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .menu {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+      }
+      nav {
+        margin-top: 10px;
+      }
+      .about,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+      .hero h2 {
+        font-size: 32px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .menu {
+        grid-template-columns: 1fr;
+      }
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Chai Bliss</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div>
+      <h2>Experience the Perfect Cup of Tea</h2>
+      <p>Freshly brewed tea, cozy vibes, and a place where every sip tells a story.</p>
+      <button>Explore Menu</button>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" style="background: linear-gradient(135deg, #fffaf5, #f5e6d3);">
+    <div class="section-title">
+      <h2>About Us</h2>
+      <p>Our story & passion for tea</p>
+    </div>
+    <div class="about" style="animation: zoomIn 1s ease;">
+      <div>
+        <p>At Chai Bliss, we serve handcrafted teas made from premium leaves and natural ingredients. Our café is a warm space designed for conversations, creativity, and calm moments. From traditional Indian chai to modern fusion blends, every cup is brewed with love.</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772" alt="Tea Cafe">
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section id="menu">
+    <div class="section-title">
+      <h2>Our Menu</h2>
+      <p>Popular tea selections</p>
+    </div>
+    <div class="menu">
+      <div class="menu-card">
+        <h3>Masala Chai</h3>
+        <p>Classic Indian spiced tea</p>
+      </div>
+      <div class="menu-card">
+        <h3>Green Tea</h3>
+        <p>Refreshing & healthy blend</p>
+      </div>
+      <div class="menu-card">
+        <h3>Lemon Tea</h3>
+        <p>Light, zesty & soothing</p>
+      </div>
+      <div class="menu-card">
+        <h3>Herbal Tea</h3>
+        <p>Natural & caffeine-free</p>
+      </div>
+      <div class="menu-card">
+        <h3>Cold Brew Tea</h3>
+        <p>Perfect for summer days</p>
+      </div>
+      <div class="menu-card">
+        <h3>Special Chai</h3>
+        <p>Chef’s signature blend</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <div class="section-title">
+      <h2>Gallery</h2>
+      <p>Moments at our cafe</p>
+    </div>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348" alt="Tea">
+      <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9" alt="Cafe">
+      <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0" alt="Chai">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085" alt="Tea Cup">
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" style="background: linear-gradient(135deg, #f5e6d3, #fffaf5);">
+    <div class="section-title">
+      <h2>Contact Us</h2>
+      <p>We’d love to hear from you</p>
+    </div>
+    <div class="contact">
+      <div>
+        <p><strong>Address:</strong> Main Street, Your City</p>
+        <p><strong>Phone:</strong> +91 98765 43210</p>
+        <p><strong>Email:</strong> info@chaibliss.com</p>
+      </div>
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="4" placeholder="Message"></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Chai Bliss Tea Cafe. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
